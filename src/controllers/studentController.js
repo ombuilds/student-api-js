@@ -15,8 +15,9 @@ export const createStudent=async(req,res)=>{
             student:newUser
         })
     } catch (error) {
-        res.status(500),json({
-            message:"Internal server error",
+        const isValidationError = error.name === "ValidationError";
+        res.status(isValidationError ? 400 : 500).json({
+            message: isValidationError ? error.message : "Internal server error",
             error:error.message
         })
     }
